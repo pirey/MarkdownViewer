@@ -1,0 +1,7 @@
+- [ ] navigate to heading via toc item
+- [ ] bug: editor size became too narrow when changing between files
+- [ ] resizable pane
+- [ ] search 
+- [ ] color highlighting
+- [ ] perf: laggy when clicking on buttons, e.g. maximize preview, editor, change file
+- [ ] selectable text in preview

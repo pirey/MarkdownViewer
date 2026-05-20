@@ -17,15 +17,24 @@ struct EditorView: View {
             case .split:
                 HSplitView {
                     SourceEditorView()
-                        .frame(minWidth: 280, idealWidth: 400)
-
-                    PreviewView(showTOC: $showTOC)
-                        .frame(minWidth: 320, idealWidth: 450)
+                        .frame(minWidth: 200, idealWidth: 350)
+                    PreviewView()
+                        .frame(minWidth: 200, idealWidth: 350)
+                    if showTOC {
+                        TocView(onClose: { showTOC = false })
+                            .frame(minWidth: 200, idealWidth: 250, maxWidth: 400)
+                    }
                 }
             case .sourceOnly:
                 SourceEditorView()
             case .previewOnly:
-                PreviewView(showTOC: $showTOC)
+                HSplitView {
+                    PreviewView()
+                    if showTOC {
+                        TocView(onClose: { showTOC = false })
+                            .frame(minWidth: 200, idealWidth: 250, maxWidth: 400)
+                    }
+                }
             }
         }
         .toolbar {
@@ -37,6 +46,12 @@ struct EditorView: View {
                 }
                 .pickerStyle(.segmented)
                 .help("Editor Layout: Split / Source / Preview")
+            }
+            ToolbarItem {
+                Button(action: { showTOC.toggle() }) {
+                    Image(systemName: "list.bullet.indent")
+                }
+                .help(showTOC ? "Hide Table of Contents" : "Show Table of Contents")
             }
         }
         .navigationTitle(viewModel.activeDocument?.filename ?? "")
